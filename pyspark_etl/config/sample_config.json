@@ -1,0 +1,30 @@
+{
+  "oracle": {
+    "host": "oracle-db.example.com",
+    "port": 1521,
+    "service_name": "BIIS",
+    "username": "etl_user",
+    "password": "${ORACLE_PASSWORD}",
+    "schema": "HISTDBA"
+  },
+  "spark": {
+    "app_name": "InformaticaMigration",
+    "master": "yarn",
+    "executor_memory": "4g",
+    "driver_memory": "2g",
+    "oracle_jdbc_jar": "/opt/oracle/ojdbc8.jar"
+  },
+  "comptime": {
+    "source_file_path": "/data/input/U0287D01.csv",
+    "target_table": "COMP_TIME_DAILY_TBL",
+    "counter_table": "COUNTER_TBL",
+    "pay_period_table": "PAY_PERIOD",
+    "process_name": "m_COMPTIME_Load_COMP_TIME_DAILY_TBL",
+    "environment": "Prod"
+  },
+  "logging": {
+    "log_level": "INFO",
+    "log_dir": "/var/log/pyspark_etl",
+    "log_format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  }
+}
